@@ -96,10 +96,10 @@ main { display: grid; gap: 22px; min-width: 0; }
 .timeline time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
 .timeline a { font-weight: 650; }
 
-.section-description { margin: -5px 0 14px; color: var(--muted); font-size: 13px; }
-.research-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.research-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .filters button { cursor: pointer; }
 .result-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.empty-results { padding: 8px; color: var(--muted); font-size: 13px; }
 .paper-list { display: grid; gap: 11px; padding: 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--page); }
 .paper { display: grid; grid-template-columns: minmax(0, 197px) minmax(0, 1fr); gap: 15px; align-items: start; padding: 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
 .paper:hover, .paper:target, .paper:focus-within { border-color: #9fbae8; }

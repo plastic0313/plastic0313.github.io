@@ -3,6 +3,7 @@ const tabs = [...tabList.querySelectorAll('button')];
 const toolbar = document.querySelector('.research-toolbar');
 const filters = [...toolbar.querySelectorAll('button[data-filter]')];
 const papers = [...document.querySelectorAll('.paper')];
+const emptyResults = [...document.querySelectorAll('.empty-results')];
 const resultCount = toolbar.querySelector('.result-count');
 const pageLinks = [...document.querySelectorAll('.page-nav a')];
 const sections = pageLinks.map((link) => document.querySelector(link.hash));
@@ -55,6 +56,9 @@ function filterPapers(topic) {
     const matches = topic === 'all' || paper.dataset.topics.split(' ').includes(topic);
     paper.hidden = !matches;
     if (matches) visibleCount += 1;
+  }
+  for (const message of emptyResults) {
+    message.hidden = Boolean(message.parentElement.querySelector('.paper:not([hidden])'));
   }
   resultCount.textContent = `共 ${visibleCount} 项`;
 }
