@@ -3,208 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pengfei Yu 的个人技术主页：项目、学习笔记与技术探索。">
-  <meta name="theme-color" content="#f7f8f2">
-  <title>Pengfei Yu — 个人技术主页</title>
-  <style>
-    :root { color-scheme: light; --paper: #f7f8f2; --ink: #202820; --muted: #656c63; --line: #dce0d5; --green: #496b37; --accent: #ddedb8; --mono: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
-    ::selection { background: var(--accent); color: var(--ink); }
-    .container { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-    .skip { position: fixed; top: -60px; left: 16px; z-index: 10; padding: 12px; background: var(--accent); }
-    .skip:focus { top: 10px; }
-    header { border-bottom: 1px solid var(--line); }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 88px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.5px; }
-    .brand-icon { display: grid; place-items: center; width: 32px; height: 32px; background: var(--ink); color: var(--accent); border-radius: 9px; font: 15px var(--mono); }
-    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; }
-    .nav-links a { color: var(--muted); transition: color .2s; }
-    .nav-links a:hover { color: var(--green); }
-    .nav-links .github { color: var(--ink); border: 1px solid var(--line); padding: 9px 14px; border-radius: 6px; }
-    .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 64px; padding-block: 88px 72px; }
-    .eyebrow { display: flex; align-items: center; gap: 9px; font: 11px var(--mono); letter-spacing: 1.8px; color: var(--green); }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #496b3710; flex-shrink: 0; }
-    h1 { font-size: clamp(44px, 5.4vw, 68px); line-height: 1.12; letter-spacing: -3.5px; font-weight: 650; margin: 24px 0 20px; }
-    h1 span { color: var(--green); }
-    .hero-description { color: var(--muted); font-size: 15px; line-height: 1.95; max-width: 410px; }
-    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
-    .button { display: inline-flex; justify-content: center; align-items: center; gap: 16px; min-height: 44px; padding: 11px 19px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; transition: transform .2s, background .2s; }
-    .button:hover { transform: translateY(-2px); background: #edf0e6; }
-    .button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .button.primary:hover { background: var(--green); }
-    .hero-footnote { margin: 26px 0 0; font: 11px var(--mono); color: var(--muted); }
-    .visual { position: relative; border: 1px solid var(--line); border-radius: 12px; background: #eef1e7; overflow: hidden; min-height: 360px; }
-    .visual-top { display: flex; justify-content: space-between; padding: 17px 20px; border-bottom: 1px solid var(--line); font: 10px var(--mono); color: var(--muted); }
-    .visual-dots { display: flex; gap: 5px; }
-    .visual-dots span { width: 6px; height: 6px; border: 1px solid #a8b29d; border-radius: 50%; }
-    .diagram { width: 100%; height: 258px; display: block; }
-    .visual-bottom { display: flex; justify-content: space-between; align-items: center; padding: 17px 20px; border-top: 1px solid var(--line); font: 10px var(--mono); color: var(--muted); }
-    .visual-bottom strong { color: var(--green); font-weight: 500; }
-    .interests { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
-    .interests-label { font: 10px var(--mono); color: var(--muted); letter-spacing: 1px; margin-right: auto; }
-    .interest { color: #4c5745; font: 12px var(--mono); }
-    .interest::before { content: '/'; margin-right: 9px; color: #9aa78c; }
-    .section { padding-top: 72px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
-    .section-label { font: 10px var(--mono); letter-spacing: 1.8px; color: var(--green); margin: 0 0 10px; }
-    h2 { margin: 0; font-size: 27px; font-weight: 600; letter-spacing: -.7px; }
-    .small-link { font-size: 12px; color: var(--muted); white-space: nowrap; }
-    .small-link:hover { color: var(--green); }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .project { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fcfdf9; transition: transform .2s, box-shadow .2s; }
-    .project:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #20282009; }
-    .project-art { height: 158px; position: relative; display: grid; place-items: center; background: #e9eee0; border-bottom: 1px solid var(--line); }
-    .project-art.blue { background: #e5ebe9; }
-    .project-art.sand { background: #efeade; }
-    .project-art svg { width: 100%; height: 100%; }
-    .art-label { position: absolute; top: 14px; left: 16px; color: #58634e; font: 9px var(--mono); letter-spacing: 1px; }
-    .project-body { padding: 21px; }
-    .project-meta { display: flex; justify-content: space-between; align-items: center; font: 10px var(--mono); color: var(--muted); }
-    .draft { color: #536347; border: 1px solid #d4dfc6; padding: 3px 6px; border-radius: 4px; font: 10px sans-serif; }
-    h3 { margin: 16px 0 9px; font-size: 17px; font-weight: 600; }
-    .project p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; min-height: 46px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-    .tag { background: #eff2e9; color: #58634e; padding: 5px 8px; border-radius: 4px; font: 10px var(--mono); }
-    .placeholder-note { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 15px 0 0; }
-    .notes { border-top: 1px solid var(--line); }
-    .note { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 18px; padding: 23px 0; border-bottom: 1px solid var(--line); }
-    .note-number { font: 12px var(--mono); color: #87917e; }
-    .note h3 { margin: 0 0 8px; font-size: 15px; }
-    .note p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .note-status { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 5px 10px; white-space: nowrap; }
-    .about { margin-top: 72px; padding: 35px; background: #eaf0df; border: 1px solid #d9e2cc; border-radius: 10px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 36px; }
-    .about p { color: #58634e; font-size: 13px; line-height: 1.95; margin: 0; }
-    .about-links { display: flex; gap: 20px; margin-top: 18px; font-size: 12px; }
-    .about-links a { text-decoration: underline; text-underline-offset: 4px; }
-    .about-links a:hover { color: var(--green); }
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 35px; margin-top: 40px; border-top: 1px solid var(--line); font: 10px var(--mono); color: var(--muted); }
-    footer a { display: inline-flex; align-items: center; gap: 8px; }
-    @media (max-width: 900px) {
-      .hero { gap: 30px; padding-block: 60px; }
-      h1 { font-size: 49px; }
-      .visual { min-height: 330px; }
-      .diagram { height: 228px; }
-      .project-grid { gap: 12px; }
-      .project-body { padding: 16px; }
-      .interests { gap: 14px 20px; }
-      .interests-label { flex-basis: 100%; }
-    }
-    @media (max-width: 640px) {
-      .container { width: calc(100% - 36px); }
-      .nav { min-height: 76px; gap: 14px; flex-wrap: wrap; padding-block: 17px; }
-      .brand { font-size: 16px; }
-      .nav-links { gap: 15px; font-size: 12px; }
-      .nav-links .github { padding: 7px 9px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 48px 36px; }
-      h1 { font-size: clamp(40px, 10vw, 55px); letter-spacing: -2px; }
-      .hero-description { font-size: 14px; }
-      .visual { min-height: auto; }
-      .diagram { height: 240px; }
-      .interests { gap: 13px 20px; }
-      .interest { font-size: 10px; }
-      .section { padding-top: 48px; }
-      .section-heading { align-items: center; }
-      h2 { font-size: 24px; }
-      .project-grid { grid-template-columns: 1fr; gap: 18px; }
-      .project-art { height: 170px; }
-      .project-body { padding: 22px; }
-      .project p { min-height: 0; }
-      .note { grid-template-columns: 24px 1fr; gap: 10px; padding-block: 20px; }
-      .note-status { grid-column: 2; justify-self: start; }
-      .about { grid-template-columns: 1fr; padding: 26px; gap: 20px; margin-top: 48px; }
-      footer { align-items: start; font-size: 9px; line-height: 1.8; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+  <meta name="description" content="Pengfei Yu 的研究主页，聚焦具身智能、多模态模型与智能体。">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Pengfei Yu | 个人研究主页</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="research.js" defer></script>
 </head>
-<body>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="icon-team" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5H3Zm0 11h18M6 12v5m6-5v5m6-5v5"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M7 16h10"/></symbol>
+    <symbol id="icon-news" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4m8-4v4m-8 7h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 7C9 4 6 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 2Zm0 0v14"/></symbol>
+  </svg>
   <a class="skip" href="#main">跳转到正文</a>
-  <header id="top">
-    <nav class="container nav" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="Pengfei Yu 首页"><span class="brand-icon" aria-hidden="true">py</span>Pengfei Yu<span style="color: var(--green)">.</span></a>
-      <div class="nav-links">
-        <a href="#projects">项目</a>
-        <a href="#notes">笔记</a>
-        <a href="#about">关于</a>
-        <a class="github" href="https://github.com/plastic0313" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="个人资料">
+      <div class="profile">
+        <img class="avatar" src="favicon.svg" width="128" height="128" alt="">
+        <h1 lang="en">Pengfei Yu</h1>
+        <p class="tagline" lang="en">Embodied AI &amp; Multimodal Learning</p>
       </div>
-    </nav>
-  </header>
-  <main id="main" class="container">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> BUILD · LEARN · SHARE</div>
-        <h1 id="hero-title">你好，我是<br><span>Pengfei Yu.</span></h1>
-        <p class="hero-description">把好奇心写成代码，把想法变成作品。<br>这里记录我的技术探索、项目实践，以及一路走来的思考。</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">探索我的项目 <span aria-hidden="true">↗</span></a>
-          <a class="button" href="#about">认识我 <span aria-hidden="true">→</span></a>
+      <ul class="profile-info">
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-team"/></svg><span>理想汽车 · 基础模型团队</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg><a href="mailto:yupengfei1@lixiang.com">yupengfei1@lixiang.com</a></li>
+      </ul>
+      <div class="profile-links">
+        <a href="https://github.com/plastic0313"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>GitHub</a>
+        <a href="mailto:yupengfei1@lixiang.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>邮件</a>
+      </div>
+      <nav class="sidebar-block page-nav" aria-label="页面目录">
+        <h2>页面目录</h2>
+        <ul>
+          <li><a href="#about" aria-current="location">关于我</a></li>
+          <li><a href="#highlights">研究亮点</a></li>
+          <li><a href="#news">研究动态</a></li>
+          <li><a href="#research">精选论文</a></li>
+        </ul>
+      </nav>
+      <section class="sidebar-block interests" aria-labelledby="interests-title">
+        <h2 id="interests-title">研究方向</h2>
+        <ul>
+          <li>具身智能<span>经验记忆与行动决策</span></li>
+          <li>多模态模型<span>视觉语言与时空推理</span></li>
+          <li>智能体<span>流式理解与工具调用</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <section id="about" class="card about" aria-labelledby="about-title">
+        <figure class="hero-media">
+          <img src="figures/me-brain-robot.webp" width="1280" height="720" alt="实机机械臂在桌面上将物品收集到白色篮子中" fetchpriority="high">
+          <figcaption><span lang="en">ME-BRAIN-1.0</span><span>实机示例 · 桌面多物体收集</span></figcaption>
+        </figure>
+        <div class="card-body">
+          <h2 id="about-title"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>关于我</h2>
+          <p>你好，我是 <strong>Pengfei Yu</strong>。我参与了理想汽车基础模型团队在具身智能和多模态学习方面的研究。</p>
+          <p>我关注多模态模型如何理解物理世界，以及智能体如何在持续交互中积累记忆，用过去的经验完成新的任务。欢迎就相关研究与合作<a href="mailto:yupengfei1@lixiang.com">联系我</a>。</p>
+          <ul class="topic-links" aria-label="按方向浏览论文">
+            <li><a href="#research" data-topic-link="embodied">具身智能</a></li>
+            <li><a href="#research" data-topic-link="models">多模态模型</a></li>
+            <li><a href="#research" data-topic-link="agents">智能体</a></li>
+          </ul>
         </div>
-        <p class="hero-footnote">// always learning, always building.</p>
-      </div>
-      <div class="visual" role="img" aria-label="以代码、学习和分享为节点的技术探索图">
-        <div class="visual-top"><span>workspace / pengfei</span><div class="visual-dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
-        <svg class="diagram" viewBox="0 0 450 258" aria-hidden="true">
-          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#b7c1a9" opacity=".65"/></pattern></defs>
-          <rect width="450" height="258" fill="url(#grid)"/>
-          <g fill="none" stroke="#a7b897"><ellipse cx="225" cy="129" rx="149" ry="83" transform="rotate(-25 225 129)"/><ellipse cx="225" cy="129" rx="149" ry="83" transform="rotate(25 225 129)"/><circle cx="225" cy="129" r="91" stroke-dasharray="3 6" opacity=".6"/></g>
-          <g stroke="#b4c1a6" stroke-dasharray="4 5"><path d="M225 129 112 68M225 129 354 91M225 129 137 211M225 129 326 213"/></g>
-          <rect x="187" y="91" width="76" height="76" rx="20" fill="#202820" transform="rotate(-8 225 129)"/>
-          <text x="225" y="141" text-anchor="middle" fill="#ddedb8" font-family="monospace" font-size="30">&lt;/&gt;</text>
-          <g font-family="monospace" font-size="10" fill="#4b5e3d">
-            <rect x="71" y="52" width="82" height="31" rx="6" fill="#f7f8f2" stroke="#c6d1bc"/><text x="112" y="72" text-anchor="middle">BUILD</text>
-            <rect x="313" y="75" width="82" height="31" rx="6" fill="#f7f8f2" stroke="#c6d1bc"/><text x="354" y="95" text-anchor="middle">LEARN</text>
-            <rect x="96" y="195" width="82" height="31" rx="6" fill="#f7f8f2" stroke="#c6d1bc"/><text x="137" y="215" text-anchor="middle">SHARE</text>
-            <circle cx="326" cy="213" r="7" fill="#ddedb8" stroke="#6c8656"/>
-            <circle cx="300" cy="43" r="4" fill="#6c8656"/><circle cx="73" cy="154" r="3" fill="#6c8656"/>
-          </g>
-        </svg>
-        <div class="visual-bottom"><span>ideas → experiments → things</span><strong>● IN PROGRESS</strong></div>
-      </div>
-    </section>
-    <div class="interests" aria-label="主页主题">
-      <span class="interests-label">ON THIS WEBSITE</span>
-      <span class="interest">Projects</span><span class="interest">Experiments</span><span class="interest">Tech Notes</span><span class="interest">Open Source</span>
-    </div>
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="section-label">01 / SELECTED WORK</p><h2 id="projects-title">用作品，让想法落地。</h2></div><a class="small-link" href="https://github.com/plastic0313?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div>
-      <div class="project-grid">
-        <article class="project">
-          <div class="project-art"><span class="art-label">01 / PERSONAL WEBSITE</span><svg viewBox="0 0 340 158" aria-hidden="true"><rect x="68" y="44" width="204" height="101" rx="6" fill="#fafcf6" stroke="#a9b99a"/><path d="M68 61h204" stroke="#ccd6c1"/><circle cx="80" cy="53" r="2" fill="#8ea67a"/><circle cx="87" cy="53" r="2" fill="#8ea67a"/><circle cx="94" cy="53" r="2" fill="#8ea67a"/><rect x="84" y="78" width="94" height="8" rx="2" fill="#718c5c"/><rect x="84" y="96" width="75" height="4" rx="2" fill="#cad5bf"/><rect x="84" y="106" width="90" height="4" rx="2" fill="#cad5bf"/><rect x="84" y="120" width="40" height="12" rx="3" fill="#d8e9b7"/><rect x="203" y="78" width="51" height="51" rx="8" fill="#e6eddc"/><text x="228" y="110" text-anchor="middle" font-family="monospace" font-size="17" fill="#597046">py</text></svg></div>
-          <div class="project-body"><div class="project-meta"><span>PROJECT 01</span><span class="draft">本页作品</span></div><h3>个人技术主页</h3><p>一个轻量的个人空间，用来展示作品、沉淀笔记，也让更多人认识我。</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div></div>
-        </article>
-        <article class="project">
-          <div class="project-art blue"><span class="art-label">02 / YOUR NEXT PROJECT</span><svg viewBox="0 0 340 158" aria-hidden="true"><g fill="none" stroke="#9cafaa"><rect x="112" y="52" width="116" height="77" rx="6"/><path d="M133 81h73M133 96h48M133 111h60"/><path d="M73 90h39m116 0h39M170 29v23m0 77v20" stroke-dasharray="3 4"/></g><g fill="#c6d8d1" stroke="#8fa69c"><circle cx="73" cy="90" r="8"/><circle cx="267" cy="90" r="8"/><circle cx="170" cy="29" r="6"/></g><rect x="132" y="74" width="73" height="7" rx="3" fill="#6f8f83"/></svg></div>
-          <div class="project-body"><div class="project-meta"><span>PROJECT 02</span><span class="draft">待填写</span></div><h3>你的精选项目</h3><p>替换为真实项目：介绍解决的问题、你的贡献，以及最值得分享的技术细节。</p><div class="tags"><span class="tag">你的技术栈</span><span class="tag">项目关键词</span></div></div>
-        </article>
-        <article class="project">
-          <div class="project-art sand"><span class="art-label">03 / EXPERIMENTS</span><svg viewBox="0 0 340 158" aria-hidden="true"><g fill="none" stroke="#bcaf8f"><path d="M78 126h184M94 126V51"/><path d="m104 112 31-18 29 8 30-34 28 9 28-31" stroke="#8c865a" stroke-width="2"/><path d="M104 112v14h146V46l-28 31-28-9-30 34-29-8Z" fill="#dcd6bc" opacity=".5"/></g><g fill="#f7f5eb" stroke="#8c865a" stroke-width="2"><circle cx="104" cy="112" r="4"/><circle cx="135" cy="94" r="4"/><circle cx="164" cy="102" r="4"/><circle cx="194" cy="68" r="4"/><circle cx="222" cy="77" r="4"/><circle cx="250" cy="46" r="4"/></g></svg></div>
-          <div class="project-body"><div class="project-meta"><span>PROJECT 03</span><span class="draft">待填写</span></div><h3>实验与小工具</h3><p>一个有意思的实验，或一个解决日常问题的小工具。从小想法开始创造。</p><div class="tags"><span class="tag">你的技术栈</span><span class="tag">实验记录</span></div></div>
-        </article>
-      </div>
-      <p class="placeholder-note">第二、第三张卡片为编辑占位，请替换为你的真实项目；未添加虚构经历或项目链接。</p>
-    </section>
-    <section id="notes" class="section" aria-labelledby="notes-title">
-      <div class="section-heading"><div><p class="section-label">02 / LEARNING IN PUBLIC</p><h2 id="notes-title">记录，比记住更重要。</h2></div><span class="small-link">技术笔记 / 筹备中</span></div>
-      <div class="notes">
-        <article class="note"><span class="note-number">01</span><div><h3>从零搭建我的个人技术主页</h3><p>建议选题 · 记录页面设计、实现与上线的过程。</p></div><span class="note-status">待撰写</span></article>
-        <article class="note"><span class="note-number">02</span><div><h3>一次值得记录的技术实践</h3><p>建议选题 · 分享遇到的问题、排查思路和解决方法。</p></div><span class="note-status">待撰写</span></article>
-        <article class="note"><span class="note-number">03</span><div><h3>我的开发工具与工作流</h3><p>建议选题 · 整理让开发更顺手的工具、习惯与技巧。</p></div><span class="note-status">待撰写</span></article>
-      </div>
-    </section>
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div><p class="section-label">03 / A LITTLE ABOUT ME</p><h2 id="about-title">保持好奇，<br>持续创造。</h2></div>
-      <div><p>你好，我是 Pengfei Yu。欢迎来到我的个人技术主页。这里是我整理项目与学习笔记的地方，也是一扇交流的窗口。<br>这段介绍可以换成你的技术方向、正在做的事，以及希望与大家交流的话题。</p><div class="about-links"><a href="https://github.com/plastic0313" target="_blank" rel="noopener noreferrer">在 GitHub 找到我 ↗</a><a href="#projects">看看我的作品 →</a></div></div>
-    </section>
-  </main>
-  <footer class="container"><span>© 2026 Pengfei Yu · Built with curiosity.</span><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
+      </section>
+
+      <section id="highlights" class="card" aria-labelledby="highlights-title">
+        <h2 id="highlights-title"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg>研究亮点</h2>
+        <div class="highlight-tabs" aria-label="选择研究项目" hidden>
+          <button id="tab-brain" type="button" aria-controls="highlight-brain" lang="en">ME-Brain-1.0</button>
+          <button id="tab-vlm" type="button" aria-controls="highlight-vlm" lang="en">ME-VLM</button>
+          <button id="tab-explore" type="button" aria-controls="highlight-explore" lang="en">EXPLORE-Bench</button>
+        </div>
+        <div class="highlights">
+          <article class="highlight" id="highlight-brain">
+            <div class="highlight-copy">
+              <span class="highlight-topic">具身智能</span>
+              <h3 lang="en">ME-Brain-1.0</h3>
+              <p>将可演化记忆、认知和行动连成闭环，让具身系统从执行经验中学习，并改进后续决策。</p>
+              <div class="highlight-links"><a href="https://machembodied.com/ME-Brain/ME-Brain-1.0.html">项目主页 <span aria-hidden="true">↗</span></a><a href="#paper-brain">查看论文 <span aria-hidden="true">↓</span></a></div>
+            </div>
+            <div class="highlight-media"><img src="figures/me-brain.webp" alt="ME-Brain 的可演化记忆、认知核心与行动模型框架" width="900" height="511" loading="lazy"></div>
+          </article>
+          <article class="highlight" id="highlight-vlm">
+            <div class="highlight-copy">
+              <span class="highlight-topic">多模态模型</span>
+              <h3 lang="en">ME-VLM</h3>
+              <p>将具身认知与多模态智能体能力统一到视觉语言模型中，覆盖数字和物理环境中的交互任务。</p>
+              <div class="highlight-links"><a href="https://machembodied.com/ME-Brain/ME-VLM.html">项目主页 <span aria-hidden="true">↗</span></a><a href="#paper-vlm">查看论文 <span aria-hidden="true">↓</span></a></div>
+            </div>
+            <div class="highlight-media"><img src="figures/me-vlm.webp" alt="ME-VLM 连接数字世界和物理世界的模型框架" width="900" height="527" loading="lazy"></div>
+          </article>
+          <article class="highlight" id="highlight-explore">
+            <div class="highlight-copy">
+              <span class="highlight-topic">具身评测</span>
+              <h3 lang="en">EXPLORE-Bench</h3>
+              <p>基于真实第一人称视频，测试多模态模型能否从一系列动作推理出最终场景。</p>
+              <div class="highlight-links"><a href="https://github.com/JackYu6/EXPLORE-Bench/">项目代码 <span aria-hidden="true">↗</span></a><a href="#paper-explore">查看论文 <span aria-hidden="true">↓</span></a></div>
+            </div>
+            <div class="highlight-media"><img src="figures/explore-bench.webp" alt="EXPLORE-Bench 的初始场景、动作序列和最终场景标注示意图" width="868" height="498" loading="lazy"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="news" class="card" aria-labelledby="news-title">
+        <h2 id="news-title"><svg class="icon" aria-hidden="true"><use href="#icon-news"/></svg>研究动态</h2>
+        <ul class="timeline">
+          <li><time datetime="2026-10">2026.10</time><span><a href="#paper-vlm" lang="en">ME-VLM</a> 报告更新，介绍统一视觉语言模型在具身认知与智能体任务中的应用。</span></li>
+          <li><time datetime="2026-09">2026.09</time><span><a href="#paper-brain" lang="en">ME-Brain-1.0</a> 技术报告介绍了以经验驱动的具身系统及其实机实验。</span></li>
+          <li><time datetime="2026-06">2026.06</time><span><a href="#paper-explore" lang="en">EXPLORE-Bench</a> 论文更新，聚焦第一人称视角下的长时程场景预测。</span></li>
+        </ul>
+      </section>
+
+      <section id="research" class="card" aria-labelledby="research-title">
+        <h2 id="research-title"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>精选论文</h2>
+        <p class="section-description">我参与的论文与技术报告。配图来自对应论文。</p>
+        <div class="research-toolbar" hidden>
+          <div class="filters" role="group" aria-label="按研究方向筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="embodied" aria-pressed="false">具身智能</button>
+            <button type="button" data-filter="models" aria-pressed="false">多模态模型</button>
+            <button type="button" data-filter="agents" aria-pressed="false">智能体</button>
+          </div>
+          <p class="result-count" role="status"></p>
+        </div>
+
+        <div class="paper-list">
+          <article id="paper-brain" class="paper featured" data-topics="embodied" aria-labelledby="paper-brain-title">
+            <div class="paper-media"><img src="figures/me-brain.webp" alt="" width="900" height="511" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>具身智能</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-brain-title" lang="en">ME-Brain-1.0: Memory, Cognition and Action for Evolving Embodied Intelligence</h3>
+              <p class="paper-authors" lang="en">Foundation Model, Li Auto Inc.</p>
+              <p class="paper-summary">连接可演化记忆、认知和行动，让具身系统从执行经验中学习并改进后续决策。</p>
+              <div class="paper-links">
+                <a class="project-link" href="https://machembodied.com/ME-Brain/ME-Brain-1.0.html" aria-label="ME-Brain-1.0 项目主页">项目主页</a>
+                <a href="paper/ME-Brain-1.0%20Memory%2C%20Cognition%20and%20Action%20for%20Evolving%20Embodied%20Intelligence.pdf" aria-label="ME-Brain-1.0 论文 PDF">PDF</a>
+                <a href="https://github.com/MachEmbodied/ME-Brain-1.0" aria-label="ME-Brain-1.0 代码">代码</a>
+              </div>
+            </div>
+          </article>
+          <article id="paper-vlm" class="paper" data-topics="embodied models agents" aria-labelledby="paper-vlm-title">
+            <div class="paper-media"><img src="figures/me-vlm.webp" alt="" width="900" height="527" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>多模态模型</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-vlm-title" lang="en">ME-VLM: A Unified VLM for Embodied Cognition and Agent Coordination</h3>
+              <p class="paper-authors" lang="en">Foundation Model, Li Auto Inc.</p>
+              <p class="paper-summary">用统一的视觉语言模型连接具身认知与多模态智能体能力，覆盖数字和物理环境中的交互任务。</p>
+              <div class="paper-links">
+                <a class="project-link" href="https://machembodied.com/ME-Brain/ME-VLM.html" aria-label="ME-VLM 项目主页">项目主页</a>
+                <a href="paper/ME-VLM%20A%20Unified%20VLM%20for%20Embodied%20Cognition%20and%20Agent%20Coordination.pdf" aria-label="ME-VLM 论文 PDF">PDF</a>
+                <a href="https://github.com/MachEmbodied/ME-VLM" aria-label="ME-VLM 代码">代码</a>
+              </div>
+            </div>
+          </article>
+          <article id="paper-explore" class="paper" data-topics="embodied models" aria-labelledby="paper-explore-title">
+            <div class="paper-media"><img src="figures/explore-bench.webp" alt="" width="868" height="498" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>具身评测</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-explore-title" lang="en">EXPLORE-Bench: Egocentric Scene Prediction with Long-Horizon Reasoning</h3>
+              <p class="paper-authors" lang="en">Chengjun Yu, Xuhan Zhu, Chaoqun Du, <strong>Pengfei Yu</strong>, Wei Zhai, Yang Cao, Zheng-Jun Zha</p>
+              <p class="paper-summary">给定第一人称初始画面和一系列动作，评估多模态模型能否推理出动作执行后的场景。</p>
+              <div class="paper-links">
+                <a class="project-link" href="paper/EXPLORE-Bench%20Egocentric%20Scene%20Prediction%20with%20Long-Horizon%20Reasoning.pdf" aria-label="EXPLORE-Bench 论文 PDF">PDF</a>
+                <a href="https://github.com/JackYu6/EXPLORE-Bench/" aria-label="EXPLORE-Bench 代码">代码</a>
+              </div>
+            </div>
+          </article>
+          <article id="paper-streaming" class="paper" data-topics="embodied agents" aria-labelledby="paper-streaming-title">
+            <div class="paper-media"><img src="figures/streamingclaw.webp" alt="" width="900" height="492" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>流式智能体</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-streaming-title" lang="en">StreamingClaw Technical Report</h3>
+              <p class="paper-authors" lang="en">MindGPT-ov Team, Li Auto Inc.</p>
+              <p class="paper-summary">面向实时视频流的智能体框架，将持续感知、多模态长期记忆和主动交互整合到一个系统中。</p>
+              <div class="paper-links"><a class="project-link" href="paper/StreamingClaw%20Technical%20Report.pdf" aria-label="StreamingClaw 技术报告 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-watcher" class="paper" data-topics="models agents" aria-labelledby="paper-watcher-title">
+            <div class="paper-media"><img src="figures/mindwatcher.webp" alt="" width="900" height="447" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>工具推理</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-watcher-title" lang="en">MindWatcher: Toward Smarter Multimodal Tool-Integrated Reasoning</h3>
+              <p class="paper-authors" lang="en">MindGPT-ov Team, Li Auto Inc.</p>
+              <p class="paper-summary">将多模态推理和工具调用交替进行，让智能体在解决问题时自行判断何时调用工具。</p>
+              <div class="paper-links">
+                <a class="project-link" href="paper/MindWatcher%20Toward%20Smarter%20Multimodal%20Tool-Integrated%20Reasoning.pdf" aria-label="MindWatcher 论文 PDF">PDF</a>
+                <a href="https://github.com/TIMMY-CHAN/MindWatcher" aria-label="MindWatcher 代码">代码</a>
+              </div>
+            </div>
+          </article>
+          <article id="paper-mindgpt" class="paper" data-topics="models" aria-labelledby="paper-mindgpt-title">
+            <div class="paper-media"><img src="figures/mindgpt-4ov.webp" alt="" width="900" height="433" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>模型训练</span><time datetime="2025">2025</time></div>
+              <h3 id="paper-mindgpt-title" lang="en">MindGPT-4ov: An Enhanced MLLM via a Multi-Stage Post-Training Paradigm</h3>
+              <p class="paper-authors" lang="en">MindGPT-4o Team, Li Auto Inc.</p>
+              <p class="paper-summary">用数据构建、课程式监督微调和多模态强化学习，改进视觉语言模型的通用能力。</p>
+              <div class="paper-links"><a class="project-link" href="paper/MindGPT-4ov%20An%20Enhanced%20MLLM%20via%20a%20Multi-Stage%20Post-Training%20Paradigm.pdf" aria-label="MindGPT-4ov 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <footer class="footer"><span lang="en">© 2026 Pengfei Yu</span><a href="#top">返回顶部 <span aria-hidden="true">↑</span></a></footer>
+    </main>
+  </div>
 </body>
 </html>
