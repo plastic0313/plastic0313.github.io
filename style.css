@@ -109,6 +109,7 @@ main { display: grid; gap: 22px; min-width: 0; }
 .paper-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 600; }
 .paper-meta span { padding: 2px 7px; border-radius: 5px; color: var(--blue); background: var(--blue-light); }
 .paper h3 { font-size: 15px; line-height: 1.4; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.paper-role { margin-top: 3px; color: var(--blue); font-size: 12px; font-weight: 600; }
 .paper-summary { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .paper-links a { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--page); font-size: 12px; line-height: 1.45; font-weight: 650; }
