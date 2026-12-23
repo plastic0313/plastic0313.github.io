@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pengfei Yu 的研究主页，聚焦具身智能、多模态模型与智能体。">
+  <meta name="description" content="Pengfei Yu 的研究主页，聚焦具身智能与流式智能体。">
   <meta name="theme-color" content="#f5f7fb">
   <title>Pengfei Yu | 个人研究主页</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,9 +50,12 @@
       <section class="sidebar-block interests" aria-labelledby="interests-title">
         <h2 id="interests-title">研究方向</h2>
         <ul>
-          <li>具身智能<span>经验记忆与行动决策</span></li>
-          <li>多模态模型<span>视觉语言与时空推理</span></li>
-          <li>智能体<span>流式理解与工具调用</span></li>
+          <li>自进化</li>
+          <li>具身智能</li>
+          <li>流式智能体</li>
+          <li>端侧高效推理</li>
+          <li lang="en">Sim2Real</li>
+          <li lang="en">VLA&amp;WAM</li>
         </ul>
       </section>
     </aside>
@@ -65,12 +68,14 @@
         </figure>
         <div class="card-body">
           <h2 id="about-title"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>关于我</h2>
-          <p>你好，我是 <strong>Pengfei Yu</strong>，中国科学技术大学博士生。</p>
-          <p>我关注多模态模型如何理解物理世界，以及智能体如何在持续交互中积累记忆，用过去的经验完成新的任务。欢迎就相关研究与合作<a href="mailto:pengfei_yu@mail.ustc.edu.cn">联系我</a>。</p>
-          <ul class="topic-links" aria-label="按方向浏览研究成果">
+          <p>你好，我是 <strong>Pengfei Yu</strong>，中国科学技术大学博士生，目前在 <span lang="en">Li Auto</span> 从事 <strong><span lang="en">Frontier</span>（持续学习/自进化/新范式）研究</strong>，我关注大模型如何理解物理世界，以及智能体如何在持续交互中积累记忆，用过去的经验完成新的任务。欢迎就相关研究与合作<a href="mailto:pengfei_yu@mail.ustc.edu.cn">联系我</a>。</p>
+          <ul class="topic-links" aria-label="研究方向">
+            <li><span>自进化</span></li>
             <li><a href="#research" data-topic-link="embodied">具身智能</a></li>
-            <li><a href="#research" data-topic-link="models">多模态模型</a></li>
-            <li><a href="#research" data-topic-link="agents">智能体</a></li>
+            <li><a href="#research" data-topic-link="agents">流式智能体</a></li>
+            <li><span>端侧高效推理</span></li>
+            <li><span lang="en">Sim2Real</span></li>
+            <li><span lang="en">VLA&amp;WAM</span></li>
           </ul>
         </div>
       </section>
@@ -114,7 +119,7 @@
           </article>
           <article class="highlight" id="highlight-vlm">
             <div class="highlight-copy">
-              <span class="highlight-topic">多模态模型</span>
+              <span class="highlight-topic">端侧流式Agentic模型</span>
               <h3 lang="en">ME-VLM</h3>
               <p>将具身认知与多模态智能体能力统一到视觉语言模型中，覆盖数字和物理环境中的交互任务。</p>
               <div class="highlight-links"><a href="https://machembodied.com/ME-Brain/ME-VLM.html">项目主页 <span aria-hidden="true">↗</span></a><a href="#paper-vlm">查看报告 <span aria-hidden="true">↓</span></a></div>
@@ -147,8 +152,10 @@
           <div class="filters" role="group" aria-label="按研究方向筛选">
             <button type="button" data-filter="all" aria-pressed="true">全部</button>
             <button type="button" data-filter="embodied" aria-pressed="false">具身智能</button>
-            <button type="button" data-filter="models" aria-pressed="false">多模态模型</button>
             <button type="button" data-filter="agents" aria-pressed="false">智能体</button>
+            <button type="button" data-filter="spatial" aria-pressed="false">空间感知与重建</button>
+            <button type="button" data-filter="vision" aria-pressed="false">视觉模型与推理</button>
+            <button type="button" data-filter="generation" aria-pressed="false">图像与视频生成</button>
           </div>
           <p class="result-count" role="status"></p>
         </div>
@@ -170,10 +177,10 @@
                 </div>
               </div>
             </article>
-            <article id="paper-vlm" class="paper" data-topics="embodied models agents" aria-labelledby="paper-vlm-title">
+            <article id="paper-vlm" class="paper" data-topics="embodied agents vision" aria-labelledby="paper-vlm-title">
               <div class="paper-media"><img src="figures/me-vlm.webp" alt="" width="900" height="527" loading="lazy"></div>
               <div class="paper-body">
-                <div class="paper-meta"><span>多模态模型</span><time datetime="2026">2026</time></div>
+                <div class="paper-meta"><span>端侧流式Agentic模型</span><time datetime="2026">2026</time></div>
                 <h3 id="paper-vlm-title" lang="en">ME-VLM: A Unified VLM for Embodied Cognition and Agent Coordination</h3>
                 <p class="paper-role" lang="en">Project Lead: Pengfei Yu</p>
                 <p class="paper-summary">用统一的视觉语言模型连接具身认知与多模态智能体能力，覆盖数字和物理环境中的交互任务。</p>
@@ -194,7 +201,7 @@
                 <div class="paper-links"><a class="project-link" href="paper/StreamingClaw%20Technical%20Report.pdf" aria-label="StreamingClaw 技术报告 PDF">PDF</a></div>
               </div>
             </article>
-            <article id="paper-watcher" class="paper" data-topics="models agents" aria-labelledby="paper-watcher-title">
+            <article id="paper-watcher" class="paper" data-topics="agents" aria-labelledby="paper-watcher-title">
               <div class="paper-media"><img src="figures/mindwatcher.webp" alt="" width="900" height="447" loading="lazy"></div>
               <div class="paper-body">
                 <div class="paper-meta"><span>工具推理</span><time datetime="2026">2026</time></div>
@@ -206,7 +213,7 @@
                 </div>
               </div>
             </article>
-            <article id="paper-mach-mind" class="paper" data-topics="models agents" aria-labelledby="paper-mach-mind-title">
+            <article id="paper-mach-mind" class="paper" data-topics="agents" aria-labelledby="paper-mach-mind-title">
               <div class="paper-media"><img src="figures/mach-mind-4-flash.webp" alt="Mach-Mind-4-Flash 在六项基准上的性能对比" width="752" height="376" loading="lazy"></div>
               <div class="paper-body">
                 <div class="paper-meta"><span>智能体模型</span><time datetime="2026">2026</time></div>
@@ -219,7 +226,7 @@
                 </div>
               </div>
             </article>
-            <article id="paper-mindgpt" class="paper" data-topics="models" aria-labelledby="paper-mindgpt-title">
+            <article id="paper-mindgpt" class="paper" data-topics="vision" aria-labelledby="paper-mindgpt-title">
               <div class="paper-media"><img src="figures/mindgpt-4ov.webp" alt="" width="900" height="433" loading="lazy"></div>
               <div class="paper-body">
                 <div class="paper-meta"><span>模型训练</span><time datetime="2025">2025</time></div>
@@ -237,7 +244,7 @@
       <section id="publications" class="card" aria-labelledby="research-title">
         <h2 id="research-title"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>精选论文</h2>
         <div class="paper-list">
-          <article id="paper-explore" class="paper" data-topics="embodied models" aria-labelledby="paper-explore-title">
+          <article id="paper-explore" class="paper" data-topics="embodied spatial" aria-labelledby="paper-explore-title">
             <div class="paper-media"><img src="figures/explore-bench.webp" alt="" width="868" height="498" loading="lazy"></div>
             <div class="paper-body">
               <div class="paper-meta"><span>具身评测</span><time datetime="2026">2026</time></div>
@@ -249,7 +256,7 @@
               </div>
             </div>
           </article>
-          <article id="paper-gamsi" class="paper" data-topics="embodied models" aria-labelledby="paper-gamsi-title">
+          <article id="paper-gamsi" class="paper" data-topics="spatial vision" aria-labelledby="paper-gamsi-title">
             <div class="paper-media"><img src="figures/gamsi.webp" alt="GAMSI 的双路径几何感知模型架构" width="640" height="339" loading="lazy"></div>
             <div class="paper-body">
               <div class="paper-meta"><span>空间智能</span><time datetime="2026">2026</time></div>
@@ -262,7 +269,7 @@
               </div>
             </div>
           </article>
-          <article id="paper-scaler" class="paper" data-topics="models" aria-labelledby="paper-scaler-title">
+          <article id="paper-scaler" class="paper" data-topics="vision" aria-labelledby="paper-scaler-title">
             <div class="paper-media"><img src="figures/scaler.webp" alt="" width="618" height="263" loading="lazy"></div>
             <div class="paper-body">
               <div class="paper-meta"><span>视觉推理</span><time datetime="2026">2026</time></div>
@@ -275,7 +282,28 @@
               </div>
             </div>
           </article>
-          <article id="paper-ldgen" class="paper" data-topics="models" aria-labelledby="paper-ldgen-title">
+          <article id="paper-scaler-submission" class="paper" data-topics="vision" aria-labelledby="paper-scaler-submission-title">
+            <div class="paper-media"><img src="figures/scaler.webp" alt="" width="618" height="263" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>视觉推理</span><span>投稿版</span></div>
+              <h3 id="paper-scaler-submission-title" lang="en">SCALER: Breaking the Latent Scaling Bottleneck via Single-Pass Context-Anchored Latent Visual Reasoning</h3>
+              <p class="paper-summary">单次前向、视觉上下文锚定的潜在推理方法 SCALER 的匿名投稿版。</p>
+              <div class="paper-links"><a class="project-link" href="paper/2211_SCALER_Breaking_the_Laten.pdf" aria-label="SCALER 投稿版 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-mindvit" class="paper" data-topics="vision" aria-labelledby="paper-mindvit-title">
+            <div class="paper-media"><img src="figures/mindvit.webp" alt="LiAuto-MindViT 的局部提取与全局感知网络" width="628" height="243" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>视觉骨干网络</span><time datetime="2026">2026</time></div>
+              <h3 id="paper-mindvit-title" lang="en">LiAuto-MindViT: A Hybrid Vision Backbone with Adaptive Bidirectional Mamba</h3>
+              <p class="paper-summary">结合卷积、双向 Mamba 和 Transformer，在一个视觉骨干网络中提取局部特征并建模全局关系。</p>
+              <div class="paper-links">
+                <a class="project-link" href="https://arxiv.org/abs/2609.24337" aria-label="LiAuto-MindViT arXiv">arXiv</a>
+                <a href="paper/LiAuto-MindViT%20A%20Hybrid%20Vision%20Backbone%20with%20Adaptive%20Bidirectional%20Mamba.pdf" aria-label="LiAuto-MindViT 论文 PDF">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article id="paper-ldgen" class="paper" data-topics="generation" aria-labelledby="paper-ldgen-title">
             <div class="paper-media"><img src="figures/ldgen.webp" alt="" width="542" height="356" loading="lazy"></div>
             <div class="paper-body">
               <div class="paper-meta"><span>图像生成</span><time datetime="2025">2025</time></div>
@@ -286,6 +314,78 @@
                 <a href="paper/LDGen%20Enhancing%20Text-to-Image%20Synthesis%20via%20Large%20Language%20Model-Driven%20Language%20Representation.pdf" aria-label="LDGen 论文 PDF">PDF</a>
                 <a href="https://zrealli.github.io/LDGen/" aria-label="LDGen 项目主页">项目主页</a>
               </div>
+            </div>
+          </article>
+          <article id="paper-logishot" class="paper" data-topics="generation" aria-labelledby="paper-logishot-title">
+            <div class="paper-media"><img src="figures/logishot.webp" alt="LogiShot 根据上下文生成连贯镜头的示例" width="839" height="496" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>视频生成</span></div>
+              <h3 id="paper-logishot-title" lang="en">LogiShot: Logically Coherent Cross-Shot Video Generation</h3>
+              <p class="paper-summary">结合多模态线索和视觉记忆，利用已有视频的上下文生成后续镜头，保持情节连贯与画面细节一致。</p>
+              <div class="paper-links"><a class="project-link" href="paper/10767_LogiShot_Logically_Coher.pdf" aria-label="LogiShot 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-east" class="paper" data-topics="spatial" aria-labelledby="paper-east-title">
+            <div class="paper-media"><img src="figures/east.webp" alt="EAST 利用事件运动信息约束三维表面的重建流程" width="827" height="373" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>三维重建</span></div>
+              <h3 id="paper-east-title" lang="en">EAST: Event-Anchored Surface Transport for Event-Based Gaussian Reconstruction</h3>
+              <p class="paper-summary">将事件相机的运动约束引入符号距离场，并与高斯渲染联合优化，从事件数据中重建连续三维表面。</p>
+              <div class="paper-links"><a class="project-link" href="paper/14050_EAST_Event_Anchored_Surf.pdf" aria-label="EAST 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-bave" class="paper" data-topics="agents spatial" aria-labelledby="paper-bave-title">
+            <div class="paper-media"><img src="figures/bave.webp" alt="BAVE 的鸟瞰场景构建、视角绑定与主动探索流程" width="828" height="406" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>空间推理</span></div>
+              <h3 id="paper-bave-title" lang="en">Agentic Spatial Reasoning with BEV-Anchored Viewpoint Exploration</h3>
+              <p class="paper-summary">在鸟瞰图上定位问题指定的观察者，并主动探索虚拟视角，为空间关系推理收集证据。</p>
+              <div class="paper-links"><a class="project-link" href="paper/18751_Agentic_Spatial_Reasonin.pdf" aria-label="BAVE 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-glass" class="paper" data-topics="vision" aria-labelledby="paper-glass-title">
+            <div class="paper-media"><img src="figures/glass.webp" alt="GLASS 的语义掩码、特征恢复与布局恢复架构" width="806" height="264" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>稠密感知</span></div>
+              <h3 id="paper-glass-title" lang="en">GLASS: Unlocking Dense Perception in Generative Vision Encoders</h3>
+              <p class="paper-summary">在保留图像描述训练目标的同时，引入语义掩码、特征恢复和布局恢复，增强生成式视觉编码器的局部感知能力。</p>
+              <div class="paper-links"><a class="project-link" href="paper/19589_GLASS_Unlocking_Dense_Pe.pdf" aria-label="GLASS 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-bireme" class="paper" data-topics="embodied" aria-labelledby="paper-bireme-title">
+            <div class="paper-media"><img src="figures/bireme.webp" alt="BiReme 从分臂稀疏恢复指引生成双臂动作的架构" width="769" height="467" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>双臂操作</span></div>
+              <h3 id="paper-bireme-title" lang="en">BiReme: Coordinated Per-Arm Recovery for Bimanual Manipulation</h3>
+              <p class="paper-summary">为受扰动的双臂操作分别生成恢复指引，在纠正单臂偏差的同时保持双臂协调。</p>
+              <div class="paper-links"><a class="project-link" href="paper/20575_BiReme_Coordinated_Per_A.pdf" aria-label="BiReme 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-loop" class="paper" data-topics="agents" aria-labelledby="paper-loop-title">
+            <div class="paper-media"><img src="figures/loop.webp" alt="LOOP 的子目标构建、多步前瞻与在线反馈流程" width="768" height="399" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>网页智能体</span></div>
+              <h3 id="paper-loop-title" lang="en">Objective-Aligned Planning for Long-Horizon Web Agents</h3>
+              <p class="paper-summary">将长程网页任务拆成可验证的子目标，通过多步前瞻选择动作，并用实际执行结果校正后续计划。</p>
+              <div class="paper-links"><a class="project-link" href="paper/24089_Objective_Aligned_Planni.pdf" aria-label="LOOP 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-actvis" class="paper" data-topics="vision" aria-labelledby="paper-actvis-title">
+            <div class="paper-media"><img src="figures/actvis.webp" alt="ActVis 在视觉推理中筛选和更新证据的流程" width="852" height="258" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>视觉推理</span></div>
+              <h3 id="paper-actvis-title" lang="en">ActVis: Active Maintenance of Structured Visual Evidence for Efficient Visual Chain-of-Thought Reasoning</h3>
+              <p class="paper-summary">用可编辑的证据画布，在多步视觉推理中筛选、更新和复用关键观察，减少冗余与冲突信息。</p>
+              <div class="paper-links"><a class="project-link" href="paper/26631_ActVis_Active_Maintenanc.pdf" aria-label="ActVis 论文 PDF">PDF</a></div>
+            </div>
+          </article>
+          <article id="paper-raw-clip" class="paper" data-topics="vision" aria-labelledby="paper-raw-clip-title">
+            <div class="paper-media"><img src="figures/raw-clip.webp" alt="RAW-CLIP 的双路径编码器和两阶段训练流程" width="650" height="411" loading="lazy"></div>
+            <div class="paper-body">
+              <div class="paper-meta"><span>视觉语言表征</span></div>
+              <h3 id="paper-raw-clip-title" lang="en">RAW-CLIP: Transferring Vision-Language Representations to RAW Images</h3>
+              <p class="paper-summary">通过合成 RAW 图像预训练和真实 RAW 图文对微调，将 CLIP 的视觉语言表征迁移到传感器原始图像。</p>
+              <div class="paper-links"><a class="project-link" href="paper/37467_RAW_CLIP_Transferring_Vi.pdf" aria-label="RAW-CLIP 论文 PDF">PDF</a></div>
             </div>
           </article>
           <p class="empty-results" hidden>当前研究方向下暂无论文。</p>

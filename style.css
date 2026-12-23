@@ -56,7 +56,6 @@ main { display: grid; gap: 22px; min-width: 0; }
 .page-nav a[aria-current] { color: var(--blue); background: var(--blue-light); font-weight: 650; }
 .interests ul { display: grid; gap: 9px; }
 .interests li { padding-left: 9px; border-left: 2px solid #b0c6ee; font-size: 12px; font-weight: 650; line-height: 1.45; }
-.interests span { display: block; margin-top: 3px; color: var(--muted); font-weight: 400; }
 
 .card { padding: 25px; }
 .card h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; font-size: 21px; line-height: 1.4; letter-spacing: -.025em; }
@@ -70,7 +69,7 @@ main { display: grid; gap: 22px; min-width: 0; }
 .hero-media figcaption span:first-child { padding: 2px 7px; border: 1px solid #ffffff85; border-radius: 4px; background: #172238c9; font-size: 10px; font-weight: 700; letter-spacing: .09em; }
 .topic-links, .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .topic-links { margin-top: 16px; }
-.topic-links a, .filters button { display: inline-block; padding: 5px 11px; border: 1px solid var(--border); border-radius: 30px; color: var(--ink); background: var(--page); font-size: 12px; line-height: 1.5; font-weight: 600; }
+.topic-links a, .topic-links span, .filters button { display: inline-block; padding: 5px 11px; border: 1px solid var(--border); border-radius: 30px; color: var(--ink); background: var(--page); font-size: 12px; line-height: 1.5; font-weight: 600; }
 .topic-links a:hover, .filters button:hover, .filters button[aria-pressed="true"] { border-color: #afc4ed; color: var(--blue); background: var(--blue-light); text-decoration: none; }
 
 .highlight-tabs { display: flex; flex-wrap: wrap; width: fit-content; gap: 3px; padding: 4px; margin-bottom: 12px; border-radius: 8px; background: #eef2f7; }

@@ -1,2 +1,11 @@
 .DS_Store
 /paper/[0-9]*_*.pdf
+!/paper/10767_LogiShot_Logically_Coher.pdf
+!/paper/14050_EAST_Event_Anchored_Surf.pdf
+!/paper/18751_Agentic_Spatial_Reasonin.pdf
+!/paper/19589_GLASS_Unlocking_Dense_Pe.pdf
+!/paper/20575_BiReme_Coordinated_Per_A.pdf
+!/paper/24089_Objective_Aligned_Planni.pdf
+!/paper/26631_ActVis_Active_Maintenanc.pdf
+!/paper/37467_RAW_CLIP_Transferring_Vi.pdf
+!/paper/2211_SCALER_Breaking_the_Laten.pdf
